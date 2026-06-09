@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesis: Estrategias Didácticas para Niños Neurodiversos</title>
+    <style>
+        :root {
+            --primary-color: #2b5797;
+            --secondary-color: #00a300;
+            --dark-color: #2d3748;
+            --light-color: #f7fafc;
+            --border-color: #e2e8f0;
+            --accent-color: #ffc40d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-color);
+            background-color: #edf2f7;
+            line-height: 1.6;
+            display: flex;
+        }
+
+        /* Sidebar de Navegación Interactiva */
+        nav {
+            width: 300px;
+            height: 100vh;
+            background-color: var(--dark-color);
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        nav h2 {
+            font-size: 1.2rem;
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #4a5568;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-bottom: 8px;
+        }
+
+        nav ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding-left: 22px;
+        }
+
+        /* Contenedor Principal de la Tesis */
+        main {
+            margin-left: 300px;
+            padding: 40px;
+            width: calc(100% - 300px);
+            background-color: var(--light-color);
+            min-height: 100vh;
+        }
+
+        .portada-header {
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 30px;
+        }
+
+        .portada-header h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+
+        .portada-header h3 {
+            font-weight: 400;
+            color: #718096;
+        }
+
+        .autoras {
+            margin: 20px 0;
+            font-weight: bold;
+            background: #e2e8f0;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+        }
+
+        /* Secciones del Documento */
+        section {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            display: none; /* Controlado por JS para interactividad */
+        }
+
+        section.active-section {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+
+        h3.subsection-title {
+            color: var(--secondary-color);
+            margin: 20px 0 10px 0;
+            font-size: 1.25rem;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            color: #4a5568;
+        }
+
+        ul.content-list {
+            margin-left: 25px;
+            margin-bottom: 20px;
+            color: #4a5568;
+        }
+
+        ul.content-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Tablas de Resultados */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color) !important;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* Alertas / Cuadros Resumen */
+        .resumen-box {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>MENÚ DE TESIS</h2>
+        <ul>
+            <li><a href="#" class="nav-link active" onclick="showSection('resumen')">Resumen</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('introduccion')">Introducción</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('capitulo1')">Capítulo I: El Problema</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('capitulo2')">Capítulo II: Marco Teórico</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('capitulo3')">Capítulo III: Marco Metodológico</a></li>
+            <li><a href="#" class="nav-link" onclick="showSection('capitulo4')">Capítulo IV: Resultados</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="portada-header">
+            <h3>República Bolivariana de Venezuela</h3>
+            <h3>Ministerio del Poder Popular para la Educación</h3>
+            <h3>Unidad Educativa “Colegio Guataparo” (Valencia – Edo. Carabobo)</h3>
+            <h1>Estrategias Didácticas que Fomentan el Apoyo Socio Emocional para Niños Neurodiversos</h1>
+            <div class="autoras">Autoras: Almtoor Rimas | Joulani Waffa | Hanoura Ikram</div>
+        </div>
+
+        <section id="resumen" class="active-section">
+            <h2 class="section-title">Resumen</h2>
+            <p>La presente investigación tiene como objetivo generar estrategias didácticas que fomenten el apoyo socioemocional para niños neurodiversos en el Colegio Guataparo, Valencia, Estado Carabobo. El estudio se fundamenta en los postulados de Vygotsky, Piaget, Gardner y Goleman, así como en el paradigma de la neurodiversidad.</p>
+            <p>Metodológicamente, se tipifica como una investigación de campo con diseño descriptivo, utilizando una muestra censal de once docentes de educación primaria. Se aplicó un cuestionario tipo Likert de 15 ítems, validado mediante juicio de expertos (Confiabilidad Alfa de Cronbach de 0,89).</p>
+            <div class="resumen-box">
+                <strong>Hallazgo principal:</strong> Los resultados revelan prácticas pedagógicas fragmentadas: si bien el 81,9% de los docentes adapta su lenguaje, solo el 9,1% realiza ajustes ambientales y el 72,7% nunca dispone de un "Rincón de Calma". Se concluye un déficit más crítico en la dimensión socioemocional (solo 20,9% de respuestas positivas).
+            </div>
+            <p><strong>Palabras clave:</strong> Neurodiversidad, apoyo socioemocional, estrategias didácticas, inclusión educativa, autorregulación emocional.</p>
+        </section>
+
+        <section id="introduccion">
+            <h2 class="section-title">Introducción</h2>
+            <p>El discurso educativo contemporáneo exige transitar desde modelos homogeneizadores hacia paradigmas genuinamente inclusivos, donde la neurodiversidad sea reconocida como la realidad inherente y enriquecedora de cualquier aula.</p>
+            <p>Sin embargo, en la práctica diaria del Colegio Guataparo, se observa una preocupante inadecuación entre las singulares necesidades comunicativas y emocionales de los niños con pensamiento divergente y la formación didáctica del cuerpo docente. Esta desconexión genera un círculo de frustración, baja autoestima y aislamiento. Ante esta realidad, la presente investigación se propone estructurar cuatro objetivos específicos: diagnosticar, diseñar, implementar y evaluar un repertorio de estrategias didácticas efectivas.</p>
+        </section>
+
+        <section id="capitulo1">
+            <h2 class="section-title">Capítulo I: El Problema</h2>
+            <h3 class="subsection-title">Planteamiento del Problema</h3>
+            <p>El problema medular reside en la palpable inadecuación entre las necesidades de los niños con pensamiento divergente y las herramientas de los educadores. Quienes carecen frecuentemente de metodologías emocionales y comunicativas eficaces. Esto fomenta desatención o conflictos conductuales que impactan directamente de forma negativa la salud emocional y social del alumno.</p>
+            
+            <h3 class="subsection-title">Objetivos de la Investigación</h3>
+            <p><strong>Objetivo General:</strong> Generar estrategias didácticas que fomenten el apoyo socio emocional para niños neurodiversos en el Colegio Guataparo, Valencia, Edo. Carabobo.</p>
+            <p><strong>Objetivos Específicos:</strong></p>
+            <ul class="content-list">
+                <li>Diagnosticar las necesidades de apoyo socioemocional, prácticas pedagógicas y barreras de comunicación actuales.</li>
+                <li>Diseñar un repertorio de estrategias didácticas innovadoras y pertinentes basadas en el diagnóstico.</li>
+                <li>Implementar las estrategias didácticas diseñadas mediante un plan piloto institucional.</li>
+                <li>Evaluar la efectividad y pertinencia de las estrategias en el bienestar conductual y participativo de los alumnos.</li>
+            </ul>
+        </section>
+
+        <section id="capitulo2">
+            <h2 class="section-title">Capítulo II: Marco Teórico</h2>
+            <h3 class="subsection-title">Antecedentes Clave</h3>
+            <p><strong>Nacional:</strong> Grisolia (2024) destaca que los apoyos visuales y la reducción de la sobrecarga sensorial son determinantes para la estabilidad emocional del estudiante. López et al. (2024, UPEL) demostraron que los estímulos multisensoriales y la fragmentación de tareas reducen drásticamente la ansiedad.</p>
+            <p><strong>Internacional:</strong> Carrasco et al. (2025, Ecuador) evidenciaron una mejora del 40% en índices de autorregulación emocional tras implementar "Rincones de Calma" y Mindfulness.</p>
+            
+            <h3 class="subsection-title">Fundamentos Epistemológicos</h3>
+            <ul class="content-list">
+                <li><strong>Lev Vygotsky:</strong> Zona de Desarrollo Próximo (ZDP) y el papel del docente como "andamio" emocional.</li>
+                <li><strong>Jean Piaget:</strong> Necesidad de concreción mediante materiales físicos (ej. el termómetro de emociones) durante la infancia media.</li>
+                <li><strong>Howard Gardner:</strong> Validación de la diversidad cognitiva a través de las Inteligencias Múltiples.</li>
+                <li><strong>Daniel Goleman:</strong> Inteligencia emocional como factor crítico de mediación afectiva en el entorno.</li>
+            </ul>
+        </section>
+
+        <section id="capitulo3">
+            <h2 class="section-title">Capítulo III: Marco Metodológico</h2>
+            <p><strong>Tipo y Diseño:</strong> Investigación de campo de nivel descriptivo.</p>
+            <p><strong>Población y Muestra:</strong> Universo total de 152 integrantes de la institución. Muestra censal conformada rigurosamente por los once (11) docentes activos del nivel de educación primaria.</p>
+            <p><strong>Técnicas e Instrumentos:</strong> Encuesta estructurada tipo Likert de 15 ítems y guías de observación directa en las aulas de clase. Validación mediante Juicio de Expertos y consistencia interna calculada con la ecuación matemática de Alfa de Cronbach (Puntaje: 0.89).</p>
+        </section>
+
+        <section id="capitulo4">
+            <h2 class="section-title">Capítulo IV: Análisis de Resultados</h2>
+            <p>A continuación se consolidan estadísticamente los datos recabados en los ítems y dimensiones críticas del diagnóstico docente:</p>
+            
+            <h3 class="subsection-title">Tabla Diagnóstica del Entorno Áulico</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dimensión / Ítems de Control Evaluados</th>
+                        <th>Siempre / Casi Siempre</th>
+                        <th>Algunas Veces / Nunca</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Dimensión 1:</strong> Uso sistemático de agendas visuales o pictogramas</td>
+                        <td>9.1%</td>
+                        <td>90.9%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dimensión 1:</strong> Aplicación de ajustes ambientales (ruido/luces)</td>
+                        <td>9.1%</td>
+                        <td>90.9%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dimensión 2:</strong> Disponibilidad activa de un "Rincón de Calma"</td>
+                        <td>9.1%</td>
+                        <td>90.9%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dimensión 2:</strong> Uso de recursos tangibles (Termómetro Emocional)</td>
+                        <td>9.1%</td>
+                        <td>90.9%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dimensión 3:</strong> Interpretación correcta del pensamiento divergente</td>
+                        <td>27.2%</td>
+                        <td>72.8%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 class="subsection-title">Resumen de Frecuencias Positivas por Dimensión</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dimensión Estructurada de Análisis</th>
+                        <th>% Promedio de Respuestas Positivas (S + CS)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dimensión 1: Prácticas Pedagógicas e Inclusión</td>
+                        <td><strong>33,0%</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Dimensión 2: Apoyo Socioemocional y Autorregulación</td>
+                        <td><span style="color: red; font-weight: bold;">20,9% (Brecha Crítica)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Dimensión 3: Barreras de Comunicación y Mediación</td>
+                        <td><strong>32,7%</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>El análisis global confirma que la Dimensión 2 (Apoyo Socioemocional) presenta el menor porcentaje de respuestas favorables, ratificando la carencia de herramientas en el aula para la autorregulación emocional de los educandos neurodiversos.</p>
+        </section>
+    </main>
+
+    <script>
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('section');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            // Quitar clase activa a los enlaces
+            const links = document.querySelectorAll('.nav-link');
+            links.forEach(link => link.classList.remove('active'));
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active-section');
+
+            // Activar el botón correspondiente en el menú
+            const clickedLink = Array.from(links).find(link => link.getAttribute('onclick').includes(sectionId));
+            if (clickedLink) clickedLink.classList.add('active');
+
+            // Scroll automático suave hacia arriba de la ventana principal
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
